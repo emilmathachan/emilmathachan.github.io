@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Senior Cloud & Software Engineer</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --navy:     #0a0f1e;
+      --navy2:    #101728;
+      --card-bg:  #131c30;
+      --teal:     #00c9b1;
+      --teal2:    #00efd1;
+      --gold:     #f5c518;
+      --muted:    #7a8ba8;
+      --text:     #dce8f5;
+      --border:   rgba(0,201,177,.15);
+      --glow:     0 0 40px rgba(0,201,177,.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+    /* ── NOISE OVERLAY ─────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .5;
+    }
+
+    /* ── MESH GRADIENT BG ──────────────── */
+    .mesh-bg {
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 10%,  rgba(0,201,177,.09) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 80%,  rgba(0,120,255,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 50%,  rgba(245,197,24,.04) 0%, transparent 70%),
+        var(--navy);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ────────────────────────── */
+    .navbar {
+      background: rgba(10,15,30,.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: .8rem 0;
+      z-index: 1000;
+    }
+    .navbar-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--teal) !important;
+      letter-spacing: -.5px;
+    }
+    .navbar-brand span { color: var(--text); }
+    .nav-link {
+      color: var(--muted) !important;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .3px;
+      transition: color .25s;
+      padding: .4rem .9rem !important;
+    }
+    .nav-link:hover { color: var(--teal) !important; }
+    .nav-link.active { color: var(--teal) !important; }
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(0,201,177,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* ── HERO ──────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; z-index: 1;
+      padding: 7rem 0 5rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: .3rem .9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-name .accent { color: var(--teal); }
+    .hero-role {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 300;
+      margin: 1.2rem 0 2rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-role strong { color: var(--text); font-weight: 500; }
+    .hero-cta { animation: fadeUp .7s .3s ease both; }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .5px;
+      padding: .7rem 1.8rem;
+      border-radius: .4rem;
+      border: none;
+      transition: all .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-teal:hover {
+      background: var(--teal2);
+      color: var(--navy);
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+    .btn-outline-teal {
+      background: transparent;
+      color: var(--teal);
+      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .5px;
+      padding: .65rem 1.8rem;
+      border-radius: .4rem;
+      border: 1.5px solid var(--teal);
+      transition: all .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline-teal:hover {
+      background: rgba(0,201,177,.1);
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+
+    /* floating badge stats */
+    .hero-stats {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      margin-top: 3rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--teal); line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); margin-top: .2rem; letter-spacing: .5px; }
+
+    /* hero right – animated code card */
+    .hero-visual {
+      position: relative;
+      animation: fadeUp .7s .5s ease both;
+    }
+    .code-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.6rem;
+      font-family: 'Courier New', monospace;
+      font-size: .8rem;
+      line-height: 1.8;
+      box-shadow: var(--glow), 0 30px 80px rgba(0,0,0,.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .code-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), #0060ff, var(--gold));
+    }
+    .code-dots { display: flex; gap: .45rem; margin-bottom: 1.2rem; }
+    .code-dots span {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+    .code-dots .d1 { background: #ff5f57; }
+    .code-dots .d2 { background: #febc2e; }
+    .code-dots .d3 { background: #28c840; }
+    .c-key   { color: #c792ea; }
+    .c-str   { color: var(--teal); }
+    .c-num   { color: var(--gold); }
+    .c-prop  { color: #82aaff; }
+    .c-brace { color: var(--muted); }
+    .c-comment { color: #546e7a; font-style: italic; }
+
+    /* floating chip */
+    .float-chip {
+      position: absolute;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      padding: .55rem 1rem;
+      font-size: .78rem;
+      font-weight: 500;
+      display: flex; align-items: center; gap: .5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+      white-space: nowrap;
+    }
+    .float-chip i { color: var(--teal); font-size: 1rem; }
+    .chip1 { top: -1.2rem; right: 1.5rem; animation: float 4s ease-in-out infinite; }
+    .chip2 { bottom: 1rem; left: -2rem; animation: float 4s 1s ease-in-out infinite; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ── SECTION LAYOUT ────────────────── */
+    section { position: relative; z-index: 1; padding: 6rem 0; }
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: .7rem;
+      font-weight: 600;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    .section-title .dot { color: var(--teal); }
+    .section-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ─────────────────────────── */
+    #about { background: transparent; }
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text);
+      font-weight: 300;
+    }
+    .about-text strong { color: var(--teal); font-weight: 500; }
+    .profile-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      box-shadow: var(--glow);
+    }
+    .profile-icon-wrap {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, #0060ff 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; color: var(--navy);
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 0 30px rgba(0,201,177,.3);
+    }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex; align-items: flex-start; gap: .8rem;
+      padding: .65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .88rem;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list i { color: var(--teal); font-size: 1rem; margin-top: .1rem; flex-shrink: 0; }
+    .info-label { color: var(--muted); font-size: .75rem; display: block; }
+
+    /* ── SKILLS ────────────────────────── */
+    #skills { background: transparent; }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.6rem;
+      height: 100%;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s;
+    }
+    .skill-card:hover { border-color: rgba(0,201,177,.35); transform: translateY(-4px); box-shadow: var(--glow); }
+    .skill-card:hover::after { transform: scaleX(1); }
+    .skill-icon {
+      width: 46px; height: 46px;
+      border-radius: .7rem;
+      background: rgba(0,201,177,.1);
+      border: 1px solid rgba(0,201,177,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--teal);
+      margin-bottom: 1rem;
+    }
+    .skill-card h5 { font-size: 1rem; margin-bottom: .8rem; font-weight: 700; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .stag {
+      font-size: .72rem;
+      background: rgba(0,201,177,.08);
+      border: 1px solid rgba(0,201,177,.15);
+      color: var(--teal);
+      padding: .2rem .65rem;
+      border-radius: 2rem;
+      letter-spacing: .3px;
+    }
+
+    /* ── EXPERIENCE ────────────────────── */
+    #experience { background: transparent; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--teal), transparent);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 1.5rem;
+    }
+    .tl-dot {
+      position: absolute; left: -2.45rem; top: .3rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid var(--navy);
+      box-shadow: 0 0 12px rgba(0,201,177,.5);
+    }
+    .tl-badge {
+      font-size: .72rem;
+      letter-spacing: .5px;
+      color: var(--teal);
+      background: rgba(0,201,177,.1);
+      border: 1px solid rgba(0,201,177,.2);
+      padding: .25rem .75rem;
+      border-radius: 2rem;
+      margin-bottom: .7rem;
+      display: inline-block;
+    }
+    .tl-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: .2rem;
+    }
+    .tl-company { color: var(--muted); font-size: .88rem; margin-bottom: 1rem; }
+    .tl-company strong { color: var(--teal); font-weight: 500; }
+    .tl-body {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: .9rem;
+      padding: 1.4rem 1.6rem;
+    }
+    .tl-body ul { list-style: none; padding: 0; margin: 0; }
+    .tl-body ul li {
+      display: flex; align-items: flex-start; gap: .65rem;
+      font-size: .9rem; line-height: 1.7;
+      padding: .4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight: 300;
+    }
+    .tl-body ul li:last-child { border-bottom: none; }
+    .tl-body ul li::before {
+      content: '›';
+      color: var(--teal);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    /* ── CERTIFICATIONS ────────────────── */
+    #certs { background: transparent; }
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.6rem;
+      transition: all .3s;
+      height: 100%;
+    }
+    .cert-card:hover { border-color: rgba(245,197,24,.3); transform: translateY(-4px); box-shadow: 0 0 40px rgba(245,197,24,.1); }
+    .cert-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .cert-card h6 { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+    .cert-card p { font-size: .8rem; color: var(--muted); margin: 0; }
+    .cert-badge { color: var(--gold); }
+
+    /* ── CONTACT ───────────────────────── */
+    #contact { background: transparent; }
+    .contact-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--glow);
+    }
+    .contact-left {
+      background: linear-gradient(135deg, rgba(0,201,177,.12) 0%, rgba(0,96,255,.1) 100%);
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .contact-left h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: .8rem; }
+    .contact-left p { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .contact-links { list-style: none; margin-top: 2rem; }
+    .contact-links li { margin-bottom: 1.1rem; }
+    .contact-links a {
+      display: flex; align-items: center; gap: .9rem;
+      color: var(--text); text-decoration: none;
+      font-size: .9rem;
+      transition: color .25s;
+    }
+    .contact-links a:hover { color: var(--teal); }
+    .contact-links i {
+      width: 38px; height: 38px;
+      border-radius: .6rem;
+      background: rgba(0,201,177,.1);
+      border: 1px solid rgba(0,201,177,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--teal);
+    }
+    .contact-right { padding: 3rem 2.5rem; }
+    .form-label { font-size: .8rem; color: var(--muted); letter-spacing: .5px; margin-bottom: .4rem; }
+    .form-control, .form-select {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: .5rem;
+      font-size: .9rem;
+      padding: .7rem 1rem;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .form-control:focus, .form-select:focus {
+      background: rgba(0,201,177,.05);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0,201,177,.12);
+      color: var(--text);
+      outline: none;
+    }
+    .form-control::placeholder { color: var(--muted); }
+    textarea.form-control { resize: none; }
+
+    /* ── FOOTER ────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--muted);
+      position: relative; z-index: 1;
+    }
+    footer span { color: var(--teal); }
+
+    /* ── ANIMATIONS ────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* typing cursor */
+    .cursor {
+      display: inline-block; width: 3px; height: 1em;
+      background: var(--teal); margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,201,177,.4); border-radius: 3px; }
+
+    /* back to top */
+    .btt {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: var(--navy);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: all .3s;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(0,201,177,.4);
+    }
+    .btt.show { opacity: 1; pointer-events: auto; }
+    .btt:hover { background: var(--teal2); transform: translateY(-3px); }
+
+    @media (max-width: 767px) {
+      .chip1, .chip2 { display: none; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mesh-bg"></div>
+
+<!-- ── NAVBAR ───────────────────────────── -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#hero">&lt;<span>Dev</span>/&gt;</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certs">Certifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-teal ms-3" style="font-size:.8rem;padding:.5rem 1.2rem;">Hire Me</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-tag"><i class="bi bi-circle-fill me-1" style="font-size:.4rem;"></i> Open to Opportunities</div>
+        <h1 class="hero-name">
+          Senior Cloud<br>&amp; Software<br><span class="accent">Engineer<span class="cursor"></span></span>
+        </h1>
+        <p class="hero-role">
+          Building <strong>resilient cloud infrastructure</strong> and enterprise-grade solutions
+          across <strong>Azure · GCP · AWS</strong>
+        </p>
+        <div class="hero-cta d-flex gap-3 flex-wrap">
+          <a href="#experience" class="btn-teal">View Experience</a>
+          <a href="#contact" class="btn-outline-teal">Get in Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">7+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Cloud Platforms</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Enterprise Clients</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 offset-lg-1">
+        <div class="hero-visual">
+          <div class="float-chip chip1">
+            <i class="bi bi-cloud-check-fill"></i> Azure Production Live
+          </div>
+          <div class="code-card">
+            <div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+<pre class="mb-0"><span class="c-comment">// engineer.config.ts</span>
+<span class="c-key">const</span> <span class="c-prop">engineer</span> <span class="c-brace">= {</span>
+  <span class="c-prop">name</span>: <span class="c-str">"[Your Name]"</span>,
+  <span class="c-prop">role</span>: <span class="c-str">"Senior Cloud Engineer"</span>,
+  <span class="c-prop">location</span>: <span class="c-str">"Bengaluru, India"</span>,
+  <span class="c-prop">clouds</span>: <span class="c-brace">[</span>
+    <span class="c-str">"Azure"</span>, <span class="c-str">"GCP"</span>, <span class="c-str">"AWS"</span>
+  <span class="c-brace">]</span>,
+  <span class="c-prop">iac</span>: <span class="c-brace">[</span><span class="c-str">"Terraform"</span>, <span class="c-str">"PowerShell"</span><span class="c-brace">]</span>,
+  <span class="c-prop">experience</span>: <span class="c-num">5</span>, <span class="c-comment">// years</span>
+  <span class="c-prop">available</span>: <span class="c-key">true</span>
+<span class="c-brace">}</span></pre>
+          </div>
+          <div class="float-chip chip2">
+            <i class="bi bi-shield-check-fill"></i> SRE · DevOps · IaC
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="row gy-5 align-items-start">
+      <div class="col-lg-4 reveal">
+        <div class="profile-box text-center">
+          <div class="profile-icon-wrap">
+            <i class="bi bi-person-workspace"></i>
+          </div>
+          <h4 class="mb-1" style="font-size:1.2rem;">EMIL MATHACHAN</h4>
+          <p style="color:var(--muted);font-size:.85rem;">Senior Software & Cloud Engineer</p>
+          <hr style="border-color:var(--border);margin:1.2rem 0;">
+          <ul class="info-list text-start">
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <div><span class="info-label">Location</span>Bengaluru, India</div>
+            </li>
+            <li>
+              <i class="bi bi-building-fill"></i>
+              <div><span class="info-label">Current Employer</span>Puresoftware Pvt. Ltd.</div>
+            </li>
+            <li>
+              <i class="bi bi-briefcase-fill"></i>
+              <div><span class="info-label">Client</span>Prudential Corporation</div>
+            </li>
+            <li>
+              <i class="bi bi-calendar-check-fill"></i>
+              <div><span class="info-label">Available From</span>Immediate</div>
+            </li>
+            <li>
+              <i class="bi bi-translate"></i>
+              <div><span class="info-label">Languages</span>English (Professional)</div>
+            </li>
+          </ul>
+          <a href="#contact" class="btn-teal d-block mt-2" style="text-align:center;">Download CV</a>
+        </div>
+      </div>
+
+      <div class="col-lg-8 reveal">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title">Crafting Scalable Cloud<br>Infrastructure<span class="dot">.</span></h2>
+        <div class="divider"></div>
+        <p class="about-text mb-3">
+          I'm a <strong>Senior Software and Cloud Engineer</strong> with over 8 years of experience building and managing enterprise-grade cloud solutions. I specialise in <strong>Microsoft Azure</strong>, Kubernetes (AKS), SQL Server administration, and infrastructure automation — delivering reliable, high-performance systems at scale.
+        </p>
+        <p class="about-text mb-3">
+          Currently embedded with <strong>Prudential Corporation</strong> through Puresoftware, I oversee cloud migrations, FCRM application management, and disaster recovery planning. Previously, I served as an <strong>SRE for Mercedes-Benz R&D India</strong>, ensuring maximum application uptime through robust monitoring, AKS management, and Terraform-driven automation.
+        </p>
+        <p class="about-text">
+          I thrive at the intersection of <strong>DevOps, cloud engineering, and database administration</strong>, collaborating with cross-functional global teams to solve complex technical challenges and drive digital transformation.
+        </p>
+
+        <div class="row g-3 mt-3">
+          <div class="col-sm-4">
+            <div class="skill-card text-center py-3">
+              <i class="bi bi-cloud-fill" style="font-size:1.8rem;color:var(--teal);"></i>
+              <div style="font-size:.8rem;margin-top:.5rem;color:var(--muted);">Cloud Expert</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="skill-card text-center py-3">
+              <i class="bi bi-hdd-stack-fill" style="font-size:1.8rem;color:var(--teal);"></i>
+              <div style="font-size:.8rem;margin-top:.5rem;color:var(--muted);">Database Admin</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="skill-card text-center py-3">
+              <i class="bi bi-gear-wide-connected" style="font-size:1.8rem;color:var(--teal);"></i>
+              <div style="font-size:.8rem;margin-top:.5rem;color:var(--muted);">DevOps & SRE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ─────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Technical Arsenal</div>
+      <h2 class="section-title">Skills & Competencies<span class="dot">.</span></h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="bi bi-cloud-fill"></i></div>
+          <h5>Cloud Platforms</h5>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">Multi-cloud architecture, deployment, and management across enterprise environments.</p>
+          <div class="skill-tags">
+            <span class="stag">Microsoft Azure</span>
+            <span class="stag">GCP</span>
+            <span class="stag">AWS</span>
+            <span class="stag">Azure PaaS</span>
+            <span class="stag">Azure IaaS</span>
+            <span class="stag">Azure SQL MI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="bi bi-code-square"></i></div>
+          <h5>Infrastructure as Code</h5>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">Automating infrastructure provisioning and operational tasks at scale.</p>
+          <div class="skill-tags">
+            <span class="stag">Terraform</span>
+            <span class="stag">PowerShell</span>
+            <span class="stag">Python</span>
+            <span class="stag">Bash</span>
+            <span class="stag">ARM Templates</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="bi bi-database-fill-gear"></i></div>
+          <h5>Database Administration</h5>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">SQL Server cluster management, migrations, and enterprise database operations.</p>
+          <div class="skill-tags">
+            <span class="stag">SQL Server</span>
+            <span class="stag">SQL Clusters</span>
+            <span class="stag">SSIS</span>
+            <span class="stag">DB Migration</span>
+            <span class="stag">Azure SQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="bi bi-git"></i></div>
+          <h5>DevOps & CI/CD</h5>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">Building and maintaining robust pipelines for continuous integration and deployment.</p>
+          <div class="skill-tags">
+            <span class="stag">Azure DevOps</span>
+            <span class="stag">CI/CD Pipelines</span>
+            <span class="stag">Git</span>
+            <span class="stag">Release Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="bi bi-boxes"></i></div>
+          <h5>Containers & Orchestration</h5>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">Container orchestration and Kubernetes cluster lifecycle management.</p>
+          <div class="skill-tags">
+            <span class="stag">AKS</span>
+            <span class="stag">Docker</span>
+            <span class="stag">Kubernetes</span>
+            <span class="stag">Helm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="bi bi-activity"></i></div>
+          <h5>SRE & Monitoring</h5>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;">Site reliability engineering, observability, and disaster recovery planning.</p>
+          <div class="skill-tags">
+            <span class="stag">SRE Practices</span>
+            <span class="stag">Azure Monitor</span>
+            <span class="stag">DR Planning</span>
+            <span class="stag">Incident Mgmt</span>
+            <span class="stag">Uptime SLA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ─────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <div class="mb-5 reveal">
+      <div class="section-label">Career Journey</div>
+      <h2 class="section-title">Work Experience<span class="dot">.</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">7+ years of delivering cloud and software engineering excellence across global enterprise clients.</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-9">
+        <div class="timeline">
+
+          <!-- Job 1 -->
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-badge">July 2023 – Present</div>
+            <div class="tl-title">Senior Software Engineer</div>
+            <div class="tl-company">
+              <strong>Puresoftware</strong> &nbsp;·&nbsp; Bengaluru, India &nbsp;·&nbsp;
+              <i class="bi bi-building me-1"></i>Client: Prudential Corporation
+            </div>
+            <div class="tl-body">
+              <ul>
+                <li>Upgraded applications and servers to latest editions, ensuring security and performance compliance.</li>
+                <li>Managed and optimised cloud resources on Azure; proactively troubleshot incidents and outages.</li>
+                <li>Configured and administered SQL Server Clusters for high availability.</li>
+                <li>Led migration of workloads to Azure, coordinating with cross-functional teams across Prudential.</li>
+                <li>Deployed new LBUs in FCRM and executed simulation testing post-deployment.</li>
+                <li>Provisioned and managed servers and resources on Azure and GCP platforms.</li>
+                <li>Participated in Disaster Recovery (DR) planning and execution for FCRM environment on Azure.</li>
+                <li>Authored SOP documents to standardise operational activities.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-badge">April 2023 – July 2023</div>
+            <div class="tl-title">Senior Engineer – Software</div>
+            <div class="tl-company">
+              <strong>Alten India</strong> &nbsp;·&nbsp; Bengaluru, India
+            </div>
+            <div class="tl-body">
+              <ul>
+                <li>Engaged in software engineering and cloud support activities in a transitional senior role.</li>
+                <li>Applied cloud platform expertise and enterprise software skills to client projects.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Job 3 -->
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-badge">August 2022 – March 2023</div>
+            <div class="tl-title">Cloud Engineer / Site Reliability Engineer</div>
+            <div class="tl-company">
+              <strong>Cloudifyops</strong> &nbsp;·&nbsp; Bengaluru, India &nbsp;·&nbsp;
+              <i class="bi bi-building me-1"></i>Client: Mercedes-Benz R&D India
+            </div>
+            <div class="tl-body">
+              <ul>
+                <li>Acted as SRE, ensuring maximum uptime and continuity for mission-critical applications.</li>
+                <li>Deployed, maintained, and upgraded Azure Kubernetes Service (AKS) clusters.</li>
+                <li>Architected Azure solutions based on business requirements and led end-to-end implementation.</li>
+                <li>Automated resource deployments using Terraform; scripted tasks in PowerShell and Python.</li>
+                <li>Executed data migrations using SSIS packages from multiple sources to Azure SQL Managed Instance.</li>
+                <li>Served as Programme Manager for SQL and Azure migration projects for IBM and government clients.</li>
+                <li>Managed and administered databases for banking-sector customers.</li>
+                <li>Administered Windows, Linux, and SQL Server infrastructure for enterprise-level clients.</li>
+                <li>Created and maintained CI/CD pipelines for continuous integration and deployment workflows.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-3 reveal">
+        <div style="position:sticky;top:6rem;">
+          <div class="skill-card mb-3">
+            <div class="skill-icon"><i class="bi bi-microsoft"></i></div>
+            <h6 style="font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;">Primary Stack</h6>
+            <div class="skill-tags mt-2">
+              <span class="stag">Azure</span>
+              <span class="stag">Terraform</span>
+              <span class="stag">AKS</span>
+              <span class="stag">SQL Server</span>
+              <span class="stag">PowerShell</span>
+              <span class="stag">Python</span>
+              <span class="stag">GCP</span>
+              <span class="stag">CI/CD</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h6 style="font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.8rem;">Domain Expertise</h6>
+            <div style="font-size:.83rem;color:var(--muted);line-height:2;">
+              <div><i class="bi bi-check-circle-fill me-2" style="color:var(--teal);"></i>Cloud Architecture</div>
+              <div><i class="bi bi-check-circle-fill me-2" style="color:var(--teal);"></i>Cloud Migration</div>
+              <div><i class="bi bi-check-circle-fill me-2" style="color:var(--teal);"></i>SRE Practices</div>
+              <div><i class="bi bi-check-circle-fill me-2" style="color:var(--teal);"></i>DB Administration</div>
+              <div><i class="bi bi-check-circle-fill me-2" style="color:var(--teal);"></i>Disaster Recovery</div>
+              <div><i class="bi bi-check-circle-fill me-2" style="color:var(--teal);"></i>Programme Mgmt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ─────────────────────── -->
+<section id="certs">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Credentials</div>
+      <h2 class="section-title">Certifications<span class="dot">.</span></h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="cert-card">
+          <div class="cert-icon cert-badge"><i class="bi bi-award-fill"></i></div>
+          <h6>AZ-104</h6>
+          <p>Microsoft Azure Administrator Associate</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="cert-card">
+          <div class="cert-icon cert-badge"><i class="bi bi-award-fill"></i></div>
+          <h6>AZ-900</h6>
+          <p>Azure Fundamentals</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="cert-card">
+          <div class="cert-icon cert-badge"><i class="bi bi-award-fill"></i></div>
+          <h6>DP-200</h6>
+          <p> Implementing an Azure Data Solution</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="cert-card" style="border-style:dashed;opacity:.6;">
+          <div class="cert-icon" style="color:var(--muted);"><i class="bi bi-plus-circle"></i></div>
+          <h6>Add Yours</h6>
+          <p>Replace with your actual certifications</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Work Together<span class="dot">.</span></h2>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="row g-0">
+        <div class="col-lg-5">
+          <div class="contact-left h-100">
+            <h3>Open to new<br>opportunities.</h3>
+            <p>Whether it's a full-time role, contract project, or a quick technical conversation — I'm happy to connect.</p>
+            <ul class="contact-links">
+              <li>
+                <a href="mailto:emilmathachan18@gmail.com">
+                  <i class="bi bi-envelope-fill"></i>
+                  <div>
+                    <div style="font-size:.75rem;color:var(--muted);">Email</div>
+                    emilmathachan18@gmail.com
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+910000000000">
+                  <i class="bi bi-telephone-fill"></i>
+                  <div>
+                    <div style="font-size:.75rem;color:var(--muted);">Phone</div>
+                    +91 9539009342
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank">
+                  <i class="bi bi-linkedin"></i>
+                  <div>
+                    <div style="font-size:.75rem;color:var(--muted);">LinkedIn</div>
+                    linkedin.com/in/emil-mathachan/
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <div>
+                    <div style="font-size:.75rem;color:var(--muted);">Location</div>
+                    Bengaluru, India
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="contact-right">
+            <form>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label">YOUR NAME</label>
+                  <input type="text" class="form-control" placeholder="Jane Smith">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label">EMAIL ADDRESS</label>
+                  <input type="email" class="form-control" placeholder="jane@company.com">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">SUBJECT</label>
+                  <input type="text" class="form-control" placeholder="Job opportunity / Project collaboration">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">MESSAGE</label>
+                  <textarea class="form-control" rows="5" placeholder="Tell me about your project or opportunity..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-teal w-100" style="text-align:center;padding:.85rem;">
+                    <i class="bi bi-send-fill me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────── -->
+<footer>
+  <div class="container">
+    <p>Designed & built with <span>♥</span> · &copy; 2025 <span>[Your Name]</span> · All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+    // back to top
+    document.getElementById('btt').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ── Typing animation
+  const roles = ["Cloud Engineer", "SRE Specialist", "DevOps Expert", "Azure Architect"];
+  let ri = 0, ci = 0, deleting = false;
+  const target = document.querySelector('.hero-name .accent');
+  function type() {
+    const word = roles[ri];
+    if (!deleting) {
+      target.childNodes[0].textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      target.childNodes[0].textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 60 : 110);
+  }
+  // prep the accent span
+  const accentSpan = document.querySelector('.hero-name .accent');
+  const cursor = accentSpan.querySelector('.cursor');
+  accentSpan.insertBefore(document.createTextNode(''), cursor);
+  setTimeout(type, 1000);
+</script>
+
+</body>
+</html>
